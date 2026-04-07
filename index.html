@@ -75,6 +75,16 @@
             filter: grayscale(100%);
         }
 
+        /* Video Pulse */
+        .pulse-animation {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 0 rgba(244, 63, 94, 0.7); }
+            50% { text-shadow: 0 0 30px rgba(244, 63, 94, 0.9); }
+            100% { text-shadow: 0 0 0 rgba(244, 63, 94, 0.7); }
+        }
+
         /* Particle effect for background */
         #particles {
             position: fixed;
@@ -111,11 +121,22 @@
 
     <!-- SCREEN 2: THE STATISTIC HOOK -->
     <div id="screen-2" class="screen">
-        <div class="max-w-4xl text-center glass-panel p-10 md:p-16 rounded-3xl">
-            <h2 class="text-8xl md:text-[10rem] font-black text-amber-400 mb-2 leading-none">11</h2>
-            <h3 class="text-2xl md:text-4xl font-bold uppercase tracking-widest text-white mb-6">Times</h3>
-            <p class="text-xl md:text-2xl text-slate-300 font-light leading-relaxed mb-10">
-                That is how many times the average American will move to a new house in their lifetime. For education, for jobs, for a change of scenery.
+        <div class="max-w-5xl text-center glass-panel p-10 md:p-14 rounded-3xl w-full">
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 mb-8">
+                <div class="text-center">
+                    <h2 class="text-7xl md:text-[8rem] font-black text-amber-400 leading-none">11</h2>
+                    <h3 class="text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 mt-2">USA Average</h3>
+                </div>
+                <div class="text-3xl md:text-5xl text-slate-600 font-light italic">vs</div>
+                <div class="text-center">
+                    <h2 class="text-7xl md:text-[8rem] font-black text-rose-400 leading-none">4</h2>
+                    <h3 class="text-lg md:text-xl font-bold uppercase tracking-widest text-slate-400 mt-2">Türkiye Average</h3>
+                </div>
+            </div>
+
+            <p class="text-xl md:text-2xl text-slate-300 font-light leading-relaxed mb-10 max-w-3xl mx-auto">
+                That is how many times a person will move to a new house in their lifetime. Whether it's for education, for jobs, or for a change of scenery... 
                 <br><br>
                 Whether we admit it or not, <strong class="text-white">we are modern nomads.</strong>
             </p>
@@ -143,82 +164,276 @@
         </div>
     </div>
 
-    <!-- SCREEN 4: THE REVEAL & SB BRIDGE -->
+    <!-- SCREEN 4: EXERCISE 2 (VOCABULARY CONNECTION) -->
     <div id="screen-4" class="screen">
-        <div class="max-w-5xl w-full glass-panel p-8 md:p-14 rounded-3xl text-center relative overflow-hidden">
+        <div class="max-w-5xl w-full glass-panel p-8 md:p-12 rounded-3xl text-center relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-sky-400 via-amber-400 to-rose-400"></div>
             
-            <h2 class="text-3xl font-bold uppercase tracking-widest text-slate-400 mb-8">Simulation Analysis</h2>
-            
-            <div class="flex justify-center gap-6 mb-10" id="chosen-items-display">
-                <!-- Selected items shown here -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-bold uppercase tracking-widest text-slate-400 mb-6">Simulation Analysis</h2>
+                
+                <div class="flex justify-center gap-4 mb-8" id="chosen-items-display">
+                    <!-- Selected items shown here -->
+                </div>
+
+                <h3 class="text-3xl md:text-4xl font-bold serif text-white leading-tight mb-4">
+                    Will those items provide <span class="text-sky-400 italic">shelter</span>? <br>
+                    Or do they bring a sense of <span class="text-amber-400 italic">belonging</span>?
+                </h3>
             </div>
 
-            <h3 class="text-4xl md:text-5xl font-bold serif text-white mb-6 leading-tight">
-                Will these items provide <span class="text-sky-400 italic">shelter</span>? <br>
-                Or do they bring a sense of <span class="text-amber-400 italic">belonging</span>?
-            </h3>
-            
-            <p class="text-xl text-slate-300 font-light mb-12 max-w-3xl mx-auto">
-                A house is just a permanent structure. But a <strong class="text-white">HOME</strong> is built by the traditions, security, and memories we pack inside it. 
-            </p>
+            <!-- SB Exercise 2 Integration -->
+            <div class="bg-slate-900/60 p-6 md:p-8 rounded-2xl border border-slate-700">
+                <div class="inline-block px-3 py-1 mb-4 border border-emerald-500/50 bg-emerald-500/10 text-emerald-400 font-bold tracking-[0.2em] uppercase text-xs rounded-full">
+                    Student Book • Page 58 • Exercise 2
+                </div>
+                <h4 class="text-xl md:text-2xl font-semibold text-white mb-6">Which <strong class="text-emerald-400">3 words</strong> do you associate most with "Home"?</h4>
+                
+                <div class="flex flex-wrap justify-center gap-3 mb-8" id="ex2-grid">
+                    <!-- Words injected by JS -->
+                </div>
 
-            <div class="bg-slate-900/80 border border-slate-700 p-6 rounded-2xl inline-block">
-                <p class="text-amber-500 font-bold uppercase tracking-widest text-sm mb-2 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-book-open"></i> Next Protocol
-                </p>
-                <p class="text-2xl text-white font-bold">Open Student's Book to <span class="text-emerald-400">Page 58</span></p>
-                <p class="text-slate-400 mt-2 text-sm">Prepare to watch the Factflix video: "What makes a house a home?"</p>
+                <div class="h-14">
+                    <button id="btn-ex2-proceed" onclick="nextScreen(5)" class="hidden bg-sky-500 hover:bg-sky-400 text-slate-900 px-10 py-3 rounded-full font-bold uppercase tracking-widest transition-all">
+                        Literature Crossover →
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- SCREEN 5: THE F451 CROSSOVER (NEW) -->
+    <div id="screen-5" class="screen">
+        <div class="max-w-5xl w-full glass-panel p-8 md:p-12 rounded-3xl text-center relative overflow-hidden border-t-4 border-t-rose-500">
+            <div class="inline-block px-4 py-1 mb-6 border border-rose-500/50 bg-rose-500/10 text-rose-400 font-bold tracking-[0.2em] uppercase text-xs rounded-full">
+                Literature Crossover • Fahrenheit 451
+            </div>
+            
+            <h2 class="text-3xl md:text-5xl font-bold serif text-white mb-4">The 3-Item Evacuation</h2>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-3xl mx-auto">
+                The alarm rings. The firemen are at the door to burn down the house. They have exactly 60 seconds to evacuate.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-10">
+                <!-- Montag -->
+                <div class="bg-slate-900/60 p-6 md:p-8 rounded-2xl border border-slate-700 flex flex-col items-center shadow-lg">
+                    <div class="text-5xl mb-4">👨‍🚒</div>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-2">Guy Montag</h3>
+                    <p class="text-slate-400 text-sm mb-4">Which 3 items would he secretly pack?</p>
+                    <div class="w-full bg-slate-800/80 rounded-xl p-4 text-left border border-slate-600 h-28 text-slate-500 italic flex items-center justify-center shadow-inner">
+                        <span class="text-center text-sm">Think: What meaningful items or hidden truths does he value most?</span>
+                    </div>
+                </div>
+
+                <!-- Mildred -->
+                <div class="bg-slate-900/60 p-6 md:p-8 rounded-2xl border border-slate-700 flex flex-col items-center shadow-lg">
+                    <div class="text-5xl mb-4">📺</div>
+                    <h3 class="text-2xl font-bold text-rose-400 mb-2">Mildred Montag</h3>
+                    <p class="text-slate-400 text-sm mb-4">Which 3 items would she try to save?</p>
+                    <div class="w-full bg-slate-800/80 rounded-xl p-4 text-left border border-slate-600 h-28 text-slate-500 italic flex items-center justify-center shadow-inner">
+                        <span class="text-center text-sm">Think: What technology or scripts make up her "family"?</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-900/30 border border-amber-500/50 p-5 rounded-xl text-left mb-8 shadow-inner">
+                <p class="text-amber-400 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-users"></i> Pair Work Challenge
+                </p>
+                <p class="text-slate-300">
+                    Discuss their choices with your partner. Explain <strong>why</strong> the characters value those specific items using your Unit 6 vocabulary. Do Mildred's items provide physical <em>shelter</em>, or true emotional <em>belonging</em>? What about Montag's?
+                </p>
+            </div>
+
+            <button onclick="nextScreen(6)" class="bg-rose-600 hover:bg-rose-500 text-white px-10 py-3 rounded-full font-bold uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(225,29,72,0.4)] hover:scale-105">
+                Proceed to Factflix →
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 6: THE FACTFLIX BRIDGE -->
+    <div id="screen-6" class="screen">
+        <div class="max-w-4xl w-full text-center">
+            <div class="text-7xl mb-8 pulse-animation"><i class="fa-solid fa-play text-rose-500"></i></div>
+            <h2 class="text-5xl md:text-7xl font-bold serif text-white mb-6">What makes a house a home?</h2>
+            
+            <p class="text-xl md:text-2xl text-slate-300 font-light mb-12 max-w-2xl mx-auto">
+                Keep the 3 words you just selected in mind. Let's see how Ryan and Ava describe their concept of home.
+            </p>
+
+            <div class="glass-panel p-6 rounded-2xl inline-block border-rose-500/30 shadow-[0_0_30px_rgba(244,63,94,0.15)]">
+                <p class="text-amber-500 font-bold uppercase tracking-widest text-sm mb-2 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Next Protocol
+                </p>
+                <p class="text-2xl text-white font-bold">Open Student's Book to <span class="text-emerald-400">Page 58</span></p>
+                <p class="text-slate-400 mt-2 text-sm uppercase tracking-widest">Prepare to watch Factflix</p>
+            </div>
+            
+            <button onclick="nextScreen(7)" class="mt-12 bg-rose-600 hover:bg-rose-500 text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest transition-all hover:scale-105 shadow-[0_0_20px_rgba(225,29,72,0.4)] mx-auto block">
+                Proceed to Triad Discussions →
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 7: LISTENING TRIADS (EXERCISE 5) -->
+    <div id="screen-7" class="screen w-full max-w-7xl mx-auto">
+        <div class="text-center mb-6">
+            <div class="inline-block px-4 py-1 mb-4 border border-emerald-500/50 bg-emerald-500/10 text-emerald-400 font-bold tracking-[0.2em] uppercase text-xs rounded-full">
+                Student Book • Page 58 • Exercise 5
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold serif text-white mb-2">Listening Triads</h2>
+            <p class="text-lg text-slate-400">Form groups of 3. <strong class="text-amber-400">Rotate your roles</strong> for each of the three topics below!</p>
+        </div>
+
+        <!-- Listening Triad Roles -->
+        <div class="flex flex-col md:flex-row justify-center gap-4 mb-8 w-full px-4 max-w-6xl mx-auto">
+            <div class="bg-slate-800/80 border border-slate-600 rounded-xl p-4 flex-1 text-left shadow-lg relative overflow-hidden">
+                <div class="absolute -right-2 -bottom-2 text-6xl opacity-10"><i class="fa-solid fa-comment"></i></div>
+                <h4 class="text-sky-400 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-microphone text-base"></i> The Speaker
+                </h4>
+                <p class="text-sm text-slate-300 leading-relaxed">Shares their thoughts, opinions, and answers regarding the quote. They hold the floor and explain their reasoning.</p>
+            </div>
+            
+            <div class="bg-slate-800/80 border border-slate-600 rounded-xl p-4 flex-1 text-left shadow-lg relative overflow-hidden">
+                <div class="absolute -right-2 -bottom-2 text-6xl opacity-10"><i class="fa-solid fa-circle-question"></i></div>
+                <h4 class="text-rose-400 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-ear-listen text-base"></i> The Questioner
+                </h4>
+                <p class="text-sm text-slate-300 leading-relaxed">Listens actively to the Speaker. Asks probing questions like <em>"Why do you think that?"</em> or <em>"Can you give an example?"</em> to help them expand.</p>
+            </div>
+            
+            <div class="bg-slate-800/80 border border-slate-600 rounded-xl p-4 flex-1 text-left shadow-lg relative overflow-hidden">
+                <div class="absolute -right-2 -bottom-2 text-6xl opacity-10"><i class="fa-solid fa-pen"></i></div>
+                <h4 class="text-emerald-400 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-base"></i> The Recorder
+                </h4>
+                <p class="text-sm text-slate-300 leading-relaxed">Listens to both the Speaker and Questioner. Takes notes on the main ideas and prepares to summarize the conversation for the whole class.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full px-4 mb-8">
+            <!-- Topic 1 -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl border-t-4 border-t-sky-500 flex flex-col">
+                <div class="flex justify-between items-start mb-4">
+                    <i class="fa-solid fa-quote-left text-3xl text-sky-500/30"></i>
+                    <span class="bg-sky-500/20 text-sky-400 text-[10px] font-bold uppercase px-2 py-1 rounded">Topic 1</span>
+                </div>
+                <p class="text-xl md:text-2xl text-white font-serif italic flex-grow">"Home isn't a place you live in permanently..."</p>
+                <div class="mt-6 pt-4 border-t border-slate-700">
+                    <p class="text-sm font-bold text-sky-400 uppercase tracking-widest">Do you agree?</p>
+                </div>
+            </div>
+            
+            <!-- Topic 2 -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl border-t-4 border-t-amber-500 flex flex-col">
+                <div class="flex justify-between items-start mb-4">
+                    <i class="fa-solid fa-quote-left text-3xl text-amber-500/30"></i>
+                    <span class="bg-amber-500/20 text-amber-400 text-[10px] font-bold uppercase px-2 py-1 rounded">Topic 2</span>
+                </div>
+                <p class="text-xl md:text-2xl text-white font-serif italic flex-grow">"The average person moves 11 times. We are a generation of nomads."</p>
+                <div class="mt-6 pt-4 border-t border-slate-700">
+                    <p class="text-sm font-bold text-amber-400 uppercase tracking-widest">Is this a bad thing?</p>
+                </div>
+            </div>
+            
+            <!-- Topic 3: Critical Question -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl border-t-4 border-t-emerald-500 flex flex-col relative overflow-hidden">
+                <div class="flex justify-between items-start mb-4 relative z-10">
+                    <i class="fa-solid fa-brain text-3xl text-emerald-500/30"></i>
+                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase px-2 py-1 rounded">Topic 3</span>
+                </div>
+                <p class="text-lg text-white font-medium flex-grow leading-relaxed relative z-10">
+                    If you had to leave your country tomorrow and could never return, would your "home" become a place in your memory, or would you eventually build a true "home" somewhere else?
+                </p>
+            </div>
+        </div>
+
+        <!-- Group Timer -->
+        <div class="text-center bg-slate-900/80 p-4 rounded-full inline-flex items-center gap-6 mx-auto border border-slate-700 shadow-xl">
+            <i class="fa-solid fa-stopwatch text-2xl text-slate-400 pl-4"></i>
+            <span id="triad-timer" class="text-4xl font-bold font-mono text-white w-28 text-left tracking-wider">15:00</span>
+            <button onclick="startTriadTimer()" id="btn-triad-timer" class="bg-rose-600 hover:bg-rose-500 text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest text-sm transition-colors shadow-lg">
+                Start Triads
+            </button>
+        </div>
+    </div>
+
+    <!-- Persistent Teacher Navigation (Bottom Right) -->
+    <div id="nav-controls" class="fixed bottom-6 right-6 z-50 flex gap-3 hidden">
+        <button onclick="goBack()" id="btn-back" class="bg-slate-800/80 backdrop-blur hover:bg-slate-700 text-slate-300 w-12 h-12 rounded-full flex items-center justify-center border border-slate-600 shadow-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Previous Slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="goForward()" id="btn-forward" class="bg-slate-800/80 backdrop-blur hover:bg-slate-700 text-slate-300 w-12 h-12 rounded-full flex items-center justify-center border border-slate-600 shadow-lg disabled:opacity-30 disabled:cursor-not-allowed transition-colors" title="Next Slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
     <!-- Persistent Signature -->
-    <div class="fixed bottom-4 left-4 z-50">
+    <div class="fixed bottom-6 left-6 z-50">
         <p class="text-slate-600 text-xs font-bold tracking-[0.2em] uppercase">
             <i class="fa-solid fa-compass text-sky-600 mr-1"></i> Designed by Sinan Seden
         </p>
     </div>
 
     <script>
-        // Item Data
+        let currentScreen = 1;
+        const totalScreens = 7;
+
+        // Navigation Logic
+        function updateNavControls() {
+            const navControls = document.getElementById('nav-controls');
+            navControls.classList.remove('hidden'); 
+            
+            document.getElementById('btn-back').disabled = currentScreen === 1;
+            document.getElementById('btn-forward').disabled = currentScreen === totalScreens;
+        }
+
+        function goForward() {
+            if(currentScreen < totalScreens) nextScreen(currentScreen + 1);
+        }
+
+        function goBack() {
+            if(currentScreen > 1) nextScreen(currentScreen - 1);
+        }
+
+        function nextScreen(screenNum) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(`screen-${screenNum}`).classList.add('active');
+            currentScreen = screenNum;
+            updateNavControls();
+        }
+
+        // --- Backpack Simulation Logic (Screen 3) ---
         const items = [
-            { id: 1, name: "Family Photo Album", icon: "fa-images", type: "sentimental" },
-            { id: 2, name: "Laptop & Charger", icon: "fa-laptop", type: "practical" },
-            { id: 3, name: "Warm Sleeping Bag", icon: "fa-campground", type: "survival" },
-            { id: 4, name: "First Aid Kit", icon: "fa-suitcase-medical", type: "survival" },
-            { id: 5, name: "Favorite Book", icon: "fa-book", type: "sentimental" },
-            { id: 6, name: "Thick Winter Coat", icon: "fa-mitten", type: "survival" },
-            { id: 7, name: "Grandfather's Watch", icon: "fa-clock", type: "sentimental" },
-            { id: 8, name: "Water Purifier", icon: "fa-bottle-water", type: "survival" },
-            { id: 9, name: "Acoustic Guitar", icon: "fa-guitar", type: "sentimental" },
-            { id: 10, name: "Box of Snacks", icon: "fa-cookie-bite", type: "practical" },
-            { id: 11, name: "Your Pet Cat/Dog", icon: "fa-paw", type: "sentimental" },
-            { id: 12, name: "A Sharp Knife", icon: "fa-screwdriver", type: "survival" }
+            { id: 1, name: "Family Photo Album", icon: "fa-images" },
+            { id: 2, name: "Laptop & Charger", icon: "fa-laptop" },
+            { id: 3, name: "Warm Sleeping Bag", icon: "fa-campground" },
+            { id: 4, name: "First Aid Kit", icon: "fa-suitcase-medical" },
+            { id: 5, name: "Favorite Book", icon: "fa-book" },
+            { id: 6, name: "Thick Winter Coat", icon: "fa-mitten" },
+            { id: 7, name: "Grandfather's Watch", icon: "fa-clock" },
+            { id: 8, name: "Water Purifier", icon: "fa-bottle-water" },
+            { id: 9, name: "Acoustic Guitar", icon: "fa-guitar" },
+            { id: 10, name: "Box of Snacks", icon: "fa-cookie-bite" },
+            { id: 11, name: "Your Pet Cat/Dog", icon: "fa-paw" },
+            { id: 12, name: "A Sharp Knife", icon: "fa-screwdriver" }
         ];
 
         let selectedItems = [];
         const MAX_ITEMS = 3;
 
-        // Navigation
-        function nextScreen(screenNum) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.getElementById(`screen-${screenNum}`).classList.add('active');
-        }
-
-        // Render Grid
         function startSimulation() {
             const grid = document.getElementById('item-grid');
             grid.innerHTML = '';
             
-            // Shuffle items
             const shuffled = items.sort(() => 0.5 - Math.random());
 
             shuffled.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'item-card rounded-xl p-6 flex flex-col items-center justify-center text-center h-32 select-none';
                 card.innerHTML = `
-                    <i class="fa-solid ${item.icon} text-3xl mb-3 text-slate-400 icon-color"></i>
+                    <i class="fa-solid ${item.icon} text-3xl mb-3 text-slate-400 icon-color transition-colors"></i>
                     <span class="font-bold text-sm tracking-wide text-white">${item.name}</span>
                 `;
                 card.onclick = () => toggleItem(item, card);
@@ -232,13 +447,11 @@
             const index = selectedItems.findIndex(i => i.id === item.id);
 
             if (index > -1) {
-                // Deselect
                 selectedItems.splice(index, 1);
                 cardElement.classList.remove('selected');
                 cardElement.querySelector('.icon-color').classList.remove('text-amber-500');
                 cardElement.querySelector('.icon-color').classList.add('text-slate-400');
             } else {
-                // Select (if under limit)
                 if (selectedItems.length < MAX_ITEMS) {
                     selectedItems.push(item);
                     cardElement.classList.add('selected');
@@ -246,50 +459,86 @@
                     cardElement.querySelector('.icon-color').classList.add('text-amber-500');
                 }
             }
-
-            updateUI();
+            updateItemUI();
         }
 
-        function updateUI() {
-            const left = MAX_ITEMS - selectedItems.length;
-            document.getElementById('items-left').textContent = left;
-
+        function updateItemUI() {
+            document.getElementById('items-left').textContent = MAX_ITEMS - selectedItems.length;
             const allCards = document.querySelectorAll('.item-card');
             
             if (selectedItems.length === MAX_ITEMS) {
                 document.getElementById('btn-confirm').classList.remove('hidden');
-                // Disable unselected
                 allCards.forEach(card => {
-                    if (!card.classList.contains('selected')) {
-                        card.classList.add('disabled');
-                    }
+                    if (!card.classList.contains('selected')) card.classList.add('disabled');
                 });
             } else {
                 document.getElementById('btn-confirm').classList.add('hidden');
-                // Enable all
-                allCards.forEach(card => {
-                    card.classList.remove('disabled');
-                });
+                allCards.forEach(card => card.classList.remove('disabled'));
             }
         }
 
         function analyzeChoices() {
+            // Render selected items on Screen 4
             const display = document.getElementById('chosen-items-display');
             display.innerHTML = '';
             
             selectedItems.forEach(item => {
                 display.innerHTML += `
-                    <div class="bg-slate-800 border border-slate-600 rounded-xl p-4 flex flex-col items-center w-28 md:w-32 shadow-lg">
-                        <i class="fa-solid ${item.icon} text-3xl text-amber-400 mb-2"></i>
-                        <span class="text-xs font-bold text-slate-300 text-center leading-tight">${item.name}</span>
+                    <div class="bg-slate-800/80 border border-slate-600 rounded-xl p-4 flex flex-col items-center w-28 shadow-lg">
+                        <i class="fa-solid ${item.icon} text-2xl text-amber-400 mb-2"></i>
+                        <span class="text-[10px] font-bold text-slate-300 text-center leading-tight uppercase">${item.name}</span>
                     </div>
                 `;
             });
-
             nextScreen(4);
         }
 
-        // Ambient Background Particles (Simple Canvas)
+        // --- Exercise 2 Logic (Screen 4) ---
+        const ex2Words = ["belonging", "convenient", "cozy", "peaceful", "permanent", "ritual", "security", "shelter", "tradition"];
+        let ex2Selected = [];
+
+        function renderEx2() {
+            const grid = document.getElementById('ex2-grid');
+            grid.innerHTML = '';
+            ex2Words.forEach(word => {
+                const btn = document.createElement('button');
+                btn.className = 'px-5 py-2 md:px-6 md:py-3 rounded-xl border border-slate-600 bg-slate-800 text-slate-300 font-bold uppercase tracking-widest transition-all hover:border-emerald-400 hover:text-emerald-400 text-xs md:text-sm';
+                btn.textContent = word;
+                btn.onclick = () => toggleEx2(word, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function toggleEx2(word, btn) {
+            const idx = ex2Selected.indexOf(word);
+            if(idx > -1) {
+                ex2Selected.splice(idx, 1);
+                btn.classList.remove('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-400', 'scale-105', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
+                btn.classList.add('bg-slate-800', 'border-slate-600', 'text-slate-300');
+            } else {
+                if(ex2Selected.length < 3) {
+                    ex2Selected.push(word);
+                    btn.classList.remove('bg-slate-800', 'border-slate-600', 'text-slate-300');
+                    btn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-400', 'scale-105', 'shadow-[0_0_15px_rgba(16,185,129,0.3)]');
+                }
+            }
+            
+            if(ex2Selected.length === 3) {
+                document.getElementById('btn-ex2-proceed').classList.remove('hidden');
+                document.getElementById('btn-ex2-proceed').classList.add('animate-bounce');
+            } else {
+                document.getElementById('btn-ex2-proceed').classList.add('hidden');
+                document.getElementById('btn-ex2-proceed').classList.remove('animate-bounce');
+            }
+        }
+
+        // Initialize App
+        window.onload = () => {
+            renderEx2();
+            updateNavControls();
+        };
+
+        // --- Ambient Background Particles ---
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let width, height;
@@ -299,7 +548,6 @@
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
         }
-
         window.addEventListener('resize', resize);
         resize();
 
@@ -327,11 +575,8 @@
         }
 
         function initParticles() {
-            for (let i = 0; i < 50; i++) {
-                particlesArray.push(new Particle());
-            }
+            for (let i = 0; i < 50; i++) particlesArray.push(new Particle());
         }
-
         function animateParticles() {
             ctx.clearRect(0, 0, width, height);
             for (let i = 0; i < particlesArray.length; i++) {
@@ -339,6 +584,41 @@
                 particlesArray[i].draw();
             }
             requestAnimationFrame(animateParticles);
+        }
+
+        // --- Triad Timer Logic ---
+        let triadTime = 900; // 15 minutes
+        let triadInterval;
+
+        function startTriadTimer() {
+            const btn = document.getElementById('btn-triad-timer');
+            const display = document.getElementById('triad-timer');
+            
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.textContent = 'In Progress...';
+
+            if(triadInterval) clearInterval(triadInterval);
+            
+            triadInterval = setInterval(() => {
+                triadTime--;
+                let m = Math.floor(triadTime / 60).toString().padStart(2, '0');
+                let s = (triadTime % 60).toString().padStart(2, '0');
+                display.textContent = `${m}:${s}`;
+                
+                if(triadTime <= 60) {
+                    display.classList.add('text-amber-400');
+                    display.classList.remove('text-white');
+                }
+
+                if(triadTime <= 0) {
+                    clearInterval(triadInterval);
+                    display.classList.remove('text-amber-400');
+                    display.classList.add('text-rose-500', 'animate-pulse');
+                    display.textContent = "00:00";
+                    btn.textContent = 'Time Up!';
+                }
+            }, 1000);
         }
 
         initParticles();
